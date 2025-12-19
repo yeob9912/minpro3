@@ -1,0 +1,106 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toggle</title>
+</head>
+<style>
+    .name {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background-color: skyblue;
+    padding: 20px;
+
+     width: 90%;
+      
+   max-width: 400px;
+   margin: 20px auto;
+
+   border-radius: 20px; 
+}
+.toggleswitch{
+    position: relative;
+    width: 80px;
+    height: 40px;
+}
+.off {
+    font-size: 1.2rem;
+    font-weight: 300;
+    text-transform: capitalize;
+    background-color: beige;
+    padding: 8px 16px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+.toggleswitch input {
+    display: none;
+}
+.toggleswitch  label{
+    position: absolute;
+    cursor: pointer;
+    background-color: rgba(255, 0, 0, 0.425);
+    border-radius: 40px;
+    width: 100%;
+    height: 100%;
+    transition: background-color 0.3s;
+}
+.toggleswitch label::after {
+    content: "";
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    left: 2px;
+    top: 2px;
+    background-color: white;
+    border-radius: 50%;
+    transition: transform 0.3s;
+}
+.toggleswitch input:checked + label {
+    background-color: blueviolet; 
+}
+
+.toggleswitch input:checked + label::after {
+    transform: translateX(40px); 
+}
+
+.toggleswitch label:hover {
+    opacity: 0.8;
+    }
+</style>
+<body>
+    <div class="name">
+ <h1 class="off" id="off">OFF</h1> 
+ <div class="toggleswitch">
+    <input type="checkbox" id="toggle">
+    <label for="toggle"></label>
+ </div>
+ <h3 style="color: rgba(255, 255, 255, 0.51);">Click here to change the mode</h3>
+</div>
+<script>
+    const toggle = document.getElementById("toggle");
+const text = document.getElementById("off");
+let ison=false;
+const body = document.body;
+const darkMode = {
+  bg: "#121212",
+  text: "#E0E0E0"
+};
+
+const lightMode = {
+  bg: "#FFFFFF",
+  text: "#121212"
+};
+toggle.addEventListener("click", function () {
+   ison=!ison
+   text.innerText=ison ? "ON" : "OFF";
+   body.style.backgroundColor = ison ? darkMode.bg : lightMode.bg;
+
+    }
+);
+
+</script>
+</body>
+</html>
